@@ -25,46 +25,47 @@ ul,ol{padding:0;list-style:none}
 b,strong{font-weight:600}
 a{color:inherit}
 .brand{font-size:12px;letter-spacing:.3em;color:var(--brass);font-weight:600}
-h1{margin-top:36px;font-size:clamp(32px,9.4vw,46px);line-height:1.3;font-weight:300;letter-spacing:-.025em;text-wrap:balance}
-.lead{margin-top:32px;font-size:17px;color:var(--mute)}
-.aside{margin-top:40px;padding-left:20px;border-left:1px solid var(--brass);font-size:15px}
+h1{margin-top:36px;font-size:clamp(30px,8.8vw,44px);line-height:1.32;font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.story{margin-top:44px;display:flex;flex-direction:column;gap:22px;font-size:17px}
+.story p:first-child{color:var(--mute);font-size:15px}
+.story .hl{padding-left:20px;border-left:1px solid var(--accent)}
 .toc{margin-top:64px;border-top:1px solid var(--line)}
 .toc a{display:grid;grid-template-columns:40px 1fr auto;align-items:baseline;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px}
 .toc a span{font-size:13px;color:var(--brass);font-weight:600;font-variant-numeric:tabular-nums}
 .toc a::after{content:"↓";font-weight:300;color:var(--brass)}
 .toc a:hover,.toc a:focus-visible{background:rgba(143,138,91,.1);outline:none}
-.sec{scroll-margin-top:32px;display:flex;flex-direction:column;gap:48px}
+.sec{scroll-margin-top:32px;display:flex;flex-direction:column;gap:44px}
 .num{font-size:13px;letter-spacing:.2em;color:var(--brass);font-weight:600}
 h2{margin-top:10px;font-size:26px;line-height:1.45;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 .sub{margin-top:8px;font-size:15px;color:var(--mute)}
+.lead2{font-size:17px}
+.pts{display:flex;flex-direction:column;gap:22px}
+.pts li{position:relative;padding-left:22px;font-size:16px}
+.pts li::before{content:"";position:absolute;left:0;top:1.05em;width:9px;height:1px;background:var(--brass)}
 .steps{counter-reset:s;display:flex;flex-direction:column;gap:44px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:6px}
 .steps li::before{content:counter(s,decimal-leading-zero);font-size:30px;line-height:1.2;font-weight:300;color:var(--brass);font-variant-numeric:tabular-nums}
 .steps b{display:block;font-size:18px;line-height:1.6;margin-bottom:6px}
 .steps small{display:block;font-size:15px;line-height:1.9;color:var(--mute)}
-.signals{display:flex;flex-direction:column;gap:36px}
-.signals b{display:block;font-size:18px;margin-bottom:4px}
-.signals p{font-size:15px;color:var(--mute)}
-.after{font-size:16px}
+.crit{display:flex;flex-direction:column;gap:36px}
+.crit b{display:block;font-size:18px;margin-bottom:4px}
+.crit p{font-size:15px;color:var(--mute)}
+.answer{padding-left:20px;border-left:1px solid var(--accent);font-size:17px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{font:inherit;font-size:15px;font-weight:600;padding:12px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;line-height:1.3}
 .tabs button[aria-selected="true"]{background:var(--olive);border-color:var(--olive);color:var(--cream)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.panel{display:flex;flex-direction:column;gap:32px}
+.panel{display:flex;flex-direction:column;gap:36px}
 .js .panel[hidden]{display:none}
 .panel h3{font-size:20px;font-weight:600;line-height:1.5}
 .panel .sub{margin-top:0}
-.pts{display:flex;flex-direction:column;gap:22px}
-.pts li{position:relative;padding-left:22px;font-size:16px}
-.pts li::before{content:"";position:absolute;left:0;top:1.05em;width:9px;height:1px;background:var(--brass)}
-.panel+.panel{margin-top:0}
-.crit{display:flex;flex-direction:column;gap:36px}
-.crit b{display:block;font-size:18px;margin-bottom:4px}
-.crit p{font-size:15px;color:var(--mute)}
-.prod{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:6px}
-.prod .use{font-size:12px;letter-spacing:.14em;color:var(--brass);font-weight:600}
-.prod a{font-size:19px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--brass)}
-.prod p{font-size:15px;color:var(--mute)}
+.rec{border-top:1px solid var(--line);padding-top:32px;display:grid;gap:34px}
+.rec .item{display:grid;gap:6px}
+.rec .use{font-size:12px;letter-spacing:.14em;color:var(--brass);font-weight:600}
+.rec .nm{font-size:19px;font-weight:600;line-height:1.5}
+.rec .nm a{text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--brass)}
+.rec p{font-size:15px;color:var(--mute)}
+.rec .note{font-size:14px;color:var(--ink);border-left:1px solid var(--brass);padding-left:14px;margin-top:6px}
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
 summary{cursor:pointer;padding:22px 30px 22px 0;font-weight:600;font-size:16px;line-height:1.6;list-style:none;position:relative}
@@ -86,20 +87,45 @@ footer{font-size:12px;line-height:1.85;color:var(--mute);display:grid;gap:12px}
 
 <header>
   <div class="brand">MUJER</div>
-  <h1>클렌징만 바꿔도<br>피부 장벽이 달라져요</h1>
-  <p class="lead">릴스 캡션에 다 못 쓴 이야기예요. 제품을 더하기 전에, 매일 하는 세안부터 바꾸는 방법을 정리했어요.</p>
-  <p class="aside">세안 직후에 <b>당기거나, 붉어지거나, 따끔한 느낌</b>이 있다면 세안이 장벽을 깎고 있다는 신호일 수 있어요. 일반적인 원칙을 정리한 글이라, 맞는 부분만 가져가세요.</p>
+  <h1>빡빡 씻고 다음 날,<br>눈썹에 여드름이 났어요</h1>
+  <div class="story">
+    <p>릴스 속 그 세안, 영상을 찍으려고 제가 직접 했어요.</p>
+    <p class="hl">빡빡 문지르고 나서 다음 날, 눈썹에 여드름이 올라왔어요. 이마는 까칠해지고 피부결 전체가 거칠어졌고요. 비비는 들떠서 먹지도 않고, 피부는 2~3일 동안 얼룩덜룩해 보였어요.</p>
+    <p>세안을 한 번 세게 했을 뿐인데, 돌아오는 데 며칠이 걸렸어요. 그래서 정리했어요. 왜 살살 씻어야 하는지, 그리고 어떤 세안제를 써야 하는지요.</p>
+  </div>
   <nav class="toc" aria-label="목차">
-    <a href="#basic"><span>01</span>세안 6단계</a>
-    <a href="#signal"><span>02</span>과하게 씻은 신호</a>
-    <a href="#types"><span>03</span>내 피부 타입별 팁</a>
-    <a href="#cleanser"><span>04</span>클렌저 고르는 기준</a>
-    <a href="#faq"><span>05</span>자주 묻는 질문</a>
+    <a href="#why"><span>01</span>왜 살살 씻어야 하나요</a>
+    <a href="#ph"><span>02</span>세안제가 먼저인 이유</a>
+    <a href="#basic"><span>03</span>세안 6단계</a>
+    <a href="#pick"><span>04</span>세안제 고르는 기준</a>
+    <a href="#types"><span>05</span>내 피부에 맞는 세안제</a>
+    <a href="#faq"><span>06</span>자주 묻는 질문</a>
   </nav>
 </header>
 
+<section class="sec" id="why">
+  <div><div class="num">01</div><h2>왜 살살 씻어야 하나요</h2><p class="sub">문지르는 힘은 그대로 피부에 남아요</p></div>
+  <ul class="pts">
+    <li>세게 문지를수록 피부 겉이 거칠어져요. 거칠어진 피부는 수분이 더 쉽게 날아가요.</li>
+    <li>겉이 약해지면 작은 자극에도 붉어지고 트러블이 올라와요.</li>
+    <li>결이 거칠어지면 비비 같은 베이스도 들떠요. 저는 이 상태가 2~3일 갔어요.</li>
+  </ul>
+  <p class="lead2">그래서 손에는 힘을 빼고, 클렌저를 얹어서 펴 바르듯 씻어요.</p>
+</section>
+
+<section class="sec" id="ph">
+  <div><div class="num">02</div><h2>세안제가 먼저인 이유</h2><p class="sub">세안제는 매일 아침저녁, 하루 두 번 피부에 닿아요</p></div>
+  <ul class="pts">
+    <li>건강한 피부는 약산성이에요. pH로 보면 대략 4.5~5.5 사이예요.</li>
+    <li>세안제가 알칼리성에 가까울수록 씻고 난 뒤 수분이 더 빨리 날아가고, 피부가 건조해지고, 장벽이 약해져요.</li>
+    <li>장벽이 무너진 피부는 앰플과 크림으로 채워도 수분이 금방 날아가요.</li>
+  </ul>
+  <p class="lead2">그래서 순서는 <b>세안과 pH가 먼저</b>, 채우는 건 그다음이에요.</p>
+</section>
+
 <section class="sec" id="basic">
-  <div><div class="num">01</div><h2>세안 6단계</h2><p class="sub">피부 타입과 상관없이 모두 같아요</p></div>
+  <div><div class="num">03</div><h2>세안 6단계</h2><p class="sub">아침에도 클렌저로 씻어요</p></div>
+  <p class="lead2">자는 동안 나온 피지와 노폐물은 아침에 걷어내야 해요. 이때 pH를 맞춘 세안제를 써야 피부가 덜 흔들려요. 아침저녁 모두 아래 순서로 해 주세요.</p>
   <ol class="steps">
     <li><div><b>손부터 씻어요.</b><small>손에 묻은 먼지와 유분, 세균이 그대로 얼굴로 가요. 비누로 손을 먼저 씻고 시작하세요.</small></div></li>
     <li><div><b>물은 미지근하게, 헹굴 때도 똑같이요.</b><small>손목에 닿았을 때 차갑지도 뜨겁지도 않은 정도예요. 뜨거운 물은 피부 수분을 같이 날려요.</small></div></li>
@@ -110,82 +136,80 @@ footer{font-size:12px;line-height:1.85;color:var(--mute);display:grid;gap:12px}
   </ol>
 </section>
 
-<section class="sec" id="signal">
-  <div><div class="num">02</div><h2>세안 후 이 3가지면<br>과하게 씻은 신호예요</h2><p class="sub">하나라도 있으면 횟수, 시간, 온도부터 줄여 보세요</p></div>
-  <div class="signals">
-    <div><b>얼굴이 당겨요</b><p>뽀득하고 개운한 느낌은 깨끗해진 게 아니라 피부 기름막까지 같이 씻겼다는 느낌일 수 있어요.</p></div>
-    <div><b>붉어지고 열이 올라요</b><p>문지른 마찰과 뜨거운 물의 자극이 남아 있다는 뜻이에요.</p></div>
-    <div><b>따끔하거나 가려워요</b><p>장벽이 얇아져 있을 때 나타나기 쉬워요. 이때는 각질 제거나 스크럽도 쉬어 주세요.</p></div>
+<section class="sec" id="pick">
+  <div><div class="num">04</div><h2>세안제는 이 기준으로 골라 보세요</h2><p class="sub">지금 쓰는 세안제에 하나씩 대 보세요</p></div>
+  <div class="crit">
+    <div><b>pH 숫자를 알 수 있어요.</b><p>"약산성"이라는 말만이 아니라 숫자가 있어야 해요. 내 세안제의 pH를 아시나요?</p></div>
+    <div><b>약산성이라도 중성에 가깝지 않아요.</b><p>약산성이라고 적혀 있어도 실제 pH는 중성에 가까운 제품이 있어요. 건강한 피부 pH와 가까울수록 좋아요.</p></div>
+    <div><b>쓰고 나서 당기지 않아요.</b><p>아무리 좋다는 제품도 당기면 지금 피부에는 과한 거예요. 뽀득한 느낌은 깨끗해진 게 아니라 기름막까지 같이 씻겼다는 느낌일 수 있어요.</p></div>
+    <div><b>아침저녁 매일 써도 부담이 없어요.</b><p>매일 두 번 쓰는 제품이라, 자극이 쌓이지 않는 게 가장 중요해요.</p></div>
   </div>
-  <p class="after">제품을 바꾸거나 더하기 전에, 세안 습관부터 고쳐 보는 게 순서예요.</p>
+  <p class="answer">이 기준을 모두 통과하는 세안제로 제가 쓰는 건 <b>뉴로 클렌저</b>예요. pH 4.9~5.0, 피부와 같은 약산성이에요.</p>
 </section>
 
 <section class="sec" id="types">
-  <div><div class="num">03</div><h2>내 피부 타입별 팁</h2><p class="sub">내 피부를 눌러 보세요</p></div>
+  <div><div class="num">05</div><h2>내 피부에 맞는 세안제</h2><p class="sub">내 피부를 눌러 보세요</p></div>
   <div class="tabs" role="tablist" aria-label="피부 타입">
-    <button role="tab" id="tab-t1" aria-controls="t1" aria-selected="true">지성·트러블</button>
-    <button role="tab" id="tab-t2" aria-controls="t2" aria-selected="false">건성·당김</button>
-    <button role="tab" id="tab-t3" aria-controls="t3" aria-selected="false">민감·붉어짐</button>
+    <button role="tab" id="tab-t1" aria-controls="t1" aria-selected="true">건성·민감·당김</button>
+    <button role="tab" id="tab-t2" aria-controls="t2" aria-selected="false">지성·트러블</button>
   </div>
 
   <div class="panel" id="t1" role="tabpanel" aria-labelledby="tab-t1">
+    <div><h3>건성·민감·당김 피부</h3><p class="sub">세안하고 나면 당기거나, 쉽게 붉어지는 분들께. 지성·트러블이 두드러지지 않으면 기본은 이쪽이에요.</p></div>
+    <ul class="pts">
+      <li>세안 후 당김은 세안제가 지금 피부에 과하다는 신호예요.</li>
+      <li>아침과 저녁 모두 클렌저로, 20~30초만 닿게 해요. 오래 둘수록 좋은 게 아니에요.</li>
+      <li>붉어진 날은 문지르는 동작을 거의 없애고, 클렌저를 얹었다가 바로 헹궈요.</li>
+      <li>수건으로 누른 뒤 바로 기초를 올려요.</li>
+    </ul>
+    <div class="rec">
+      <div class="item">
+        <span class="use">추천 세안제</span>
+        <div class="nm"><a href="https://mujer.co.kr" target="_blank" rel="noopener">레비덤 뉴로 클렌저 ↗</a></div>
+        <p>pH 4.9~5.0, 피부와 같은 약산성 클렌저예요. 매일 아침저녁 쓰는 기본 세안제로 권해요.</p>
+      </div>
+      <div class="item">
+        <span class="use">함께 쓰면 좋은 제품</span>
+        <div class="nm"><a href="https://mujer.co.kr" target="_blank" rel="noopener">레비덤 뉴로 토너 ↗</a></div>
+        <p>세안 직후 바로 올리는 토너예요. 클렌저와 같은 약산성 라인으로 맞추면 세안부터 기초까지 pH가 이어져요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="t2" role="tabpanel" aria-labelledby="tab-t2" hidden>
     <div><h3>지성·트러블 피부</h3><p class="sub">번들거리는 게 싫어서 더 씻고 계시다면</p></div>
     <ul class="pts">
       <li>개운해질 때까지 씻으면 피부가 오히려 유분을 더 내보낼 수 있어요. <b>하루 두 번, 아침과 저녁</b>을 넘기지 않아요.</li>
-      <li>아침은 미지근한 물이나 순한 클렌저로 짧게 해요.</li>
       <li>이중 세안은 <b>선크림이나 메이크업을 한 날만</b> 해요. 안 한 날은 클렌저 한 번으로 충분해요.</li>
       <li>트러블이 올라온 자리는 문지르지 않고, 클렌저를 얹었다가 바로 헹궈요.</li>
       <li>짜고 싶은 마음이 들어도 세안 중에 만지지 않아요.</li>
     </ul>
-  </div>
-
-  <div class="panel" id="t2" role="tabpanel" aria-labelledby="tab-t2" hidden>
-    <div><h3>건성·당김 피부</h3><p class="sub">세안하고 나면 금방 땅기는 분들께</p></div>
-    <ul class="pts">
-      <li>아침에는 <b>미지근한 물 세안</b>만 해 보세요. 저녁에만 클렌저를 써요.</li>
-      <li>클렌저는 <b>20~30초</b>만 닿게 해요. 오래 둘수록 좋은 게 아니에요.</li>
-      <li>세안 후 당김이 올라오면 그 클렌저나 방법이 지금 피부에 과하다는 신호예요.</li>
-      <li>수건으로 누른 뒤 <b>바로</b> 기초를 올려요. 이 순서가 가장 중요한 타입이에요.</li>
-      <li>각질 제거나 스크럽은 건조한 시기에 쉬어 주세요.</li>
-    </ul>
-  </div>
-
-  <div class="panel" id="t3" role="tabpanel" aria-labelledby="tab-t3" hidden>
-    <div><h3>민감·붉어짐 피부</h3><p class="sub">조금만 문질러도 빨개지는 분들께</p></div>
-    <ul class="pts">
-      <li>문지르는 동작을 거의 없애요. 클렌저를 <b>얹었다가 바로 헹구는 정도</b>면 충분해요.</li>
-      <li>샤워기 물줄기를 얼굴에 직접 맞지 않아요. 손으로 물을 받아 헹궈요.</li>
-      <li>붉어진 날은 아침 세안을 <b>물로만</b> 해요.</li>
-      <li>새 클렌저는 귀 뒤나 턱선에 먼저 써 보고, 일주일쯤 저녁에만 써 보며 반응을 확인해요.</li>
-      <li>클렌징 브러시나 디바이스, 스크럽은 쉬는 걸 권해요.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="cleanser">
-  <div><div class="num">04</div><h2>클렌저는 이것만 보세요</h2><p class="sub">성분표보다 먼저, 내 피부가 하는 말이에요</p></div>
-  <div class="crit">
-    <div><b>쓰고 나서 당기지 않아요.</b><p>가장 확실한 기준이에요. 아무리 좋다는 제품도 당기면 지금 피부에는 과한 거예요.</p></div>
-    <div><b>저는 거품이 풍성한 폼 타입은 권하지 않아요.</b><p>거품이 많을수록 개운하지만, 그만큼 기름막까지 같이 씻기기 쉬워요.</p></div>
-    <div><b>향과 색이 강하지 않아요.</b><p>예민한 날에는 이런 부분이 먼저 자극이 될 수 있어요.</p></div>
-    <div><b>새 제품은 일주일쯤 저녁에만 써 봐요.</b><p>아침과 저녁에 한꺼번에 바꾸면 무엇이 안 맞는지 알기 어려워요.</p></div>
-  </div>
-  <div class="prod">
-    <span class="use">클렌저를 바꿔 보고 싶다면</span>
-    <a href="https://mujer.co.kr" target="_blank" rel="noopener">레비덤 뉴로 클렌저 ↗</a>
-    <p>무헤르에서 소개하는 레비덤 클렌저예요. 내 피부에 맞는지는 상담으로 먼저 확인해 보세요.</p>
+    <div class="rec">
+      <div class="item">
+        <span class="use">속당김이 있는 지성·트러블 피부</span>
+        <div class="nm"><a href="https://mujer.co.kr/product/%EB%A0%88%EB%B9%84%EB%8D%A4-%ED%93%A8%EB%A6%AC%ED%8C%8C%EC%9E%89-%EC%A0%A4/107/category/44/display/1/" target="_blank" rel="noopener">레비덤 퓨리파잉 젤 ↗</a></div>
+        <p>젤 타입 클렌저예요. 속은 당기는데 겉은 번들거리는 지성, 트러블이 반복되는 피부에 권해요. 예민한 피부는 상담 후에 정해요.</p>
+      </div>
+      <div class="item">
+        <span class="use">피지가 많고 염증성 트러블이 심한 피부</span>
+        <div class="nm"><a href="https://mujer.co.kr/product/%EB%A0%88%EB%B9%84%EB%8D%A4-pro-%EC%95%84%ED%95%98-%ED%81%B4%EB%A0%8C%EC%A7%95-%ED%8F%BC-250ml/108/category/44/display/1/" target="_blank" rel="noopener">레비덤 PRO 아하 클렌징 폼 ↗</a></div>
+        <p>피지 분비가 많고 트러블이 심할 때 쓰는 클렌징 폼이에요. 샵 전용 전문가용 제품이라 무헤르 회원 <b>베이직 등급부터</b> 보여요.</p>
+        <p class="note">링크를 눌러도 안 보이면 아직 베이직 전이에요. 소비자용 제품을 첫 구매하신 뒤 카카오톡 채널에 주문번호를 남겨 주세요. 베이직으로 바꿔 드려요.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="sec" id="faq">
-  <div><div class="num">05</div><h2>자주 묻는 질문</h2></div>
+  <div><div class="num">06</div><h2>자주 묻는 질문</h2></div>
   <div>
-    <details><summary>아침에도 클렌저로 씻어야 하나요?</summary><p>꼭 그렇진 않아요. 먼저 미지근한 물로만 씻어 보시고, 번들거림이 심할 때만 순한 클렌저를 짧게 쓰세요. 건성이나 민감한 피부는 물 세안만으로도 충분한 경우가 많아요.</p></details>
+    <details><summary>아침에도 클렌저로 씻어야 하나요?</summary><p>네, 저는 그렇게 권해요. 자는 동안 나온 피지와 노폐물은 아침에 걷어내야 해요. 대신 pH를 맞춘 세안제를 써야 피부가 덜 흔들려요.</p></details>
     <details><summary>이중 세안은 꼭 해야 하나요?</summary><p>선크림이나 메이크업을 한 날만 하세요. 아무것도 안 바른 날은 클렌저 한 번으로 충분해요.</p></details>
     <details><summary>찬물로 마무리하면 모공이 조여지나요?</summary><p>모공에는 열리고 닫히게 하는 근육이 없어요. 찬물을 끼얹으면 잠깐 탱탱해진 느낌만 들고, 예민한 피부는 오히려 붉어질 수 있어요. 마무리도 미지근한 물로 해 주세요.</p></details>
     <details><summary>세안은 하루에 몇 번이 좋나요?</summary><p>아침과 저녁, 두 번 이내를 권해요. 땀을 많이 흘린 날 한 번 더 씻는 건 괜찮지만, 습관처럼 늘리지는 마세요.</p></details>
     <details><summary>클렌징 브러시나 디바이스를 써도 되나요?</summary><p>장벽이 약하거나 예민하다고 느끼실 때는 쉬는 걸 권해요. 손만으로도 충분히 씻겨요.</p></details>
-    <details><summary>제 피부에 맞는 클렌징 방법이 궁금해요.</summary><p>아래 상담 안내를 이용해 주세요. 지금 쓰는 클렌저와 세안 방법, 피부 고민을 알려 주시면 맞춰서 안내해 드려요.</p></details>
+    <details><summary>아하 클렌징 폼 링크가 안 열려요.</summary><p>전문가용 제품이라 무헤르 회원 베이직 등급부터 보여요. 소비자용 제품을 첫 구매하신 뒤 카카오톡 채널에 주문번호를 남겨 주시면 베이직으로 바꿔 드려요.</p></details>
+    <details><summary>제 피부에 맞는 세안제가 궁금해요.</summary><p>아래 상담 안내를 이용해 주세요. 지금 쓰는 세안제와 피부 고민을 알려 주시면 맞춰서 안내해 드려요.</p></details>
   </div>
 </section>
 
@@ -196,7 +220,7 @@ footer{font-size:12px;line-height:1.85;color:var(--mute);display:grid;gap:12px}
 </section>
 
 <footer>
-  <p>일반적인 세안 원칙을 정리한 글이에요. 효과와 반응은 사람마다 다르고, 치료를 대신하지 않아요. 피부 질환이 의심되면 전문의와 상의하세요.</p>
+  <p>제 경험과 일반적인 세안 원칙을 정리한 글이에요. 효과와 반응은 사람마다 다르고, 치료를 대신하지 않아요. 피부 질환이 의심되면 전문의와 상의하세요.</p>
   <p>© MUJER. 본 자료의 저작권은 무헤르에 있으며, 무단 복제·배포·사용 시 저작권법에 따라 법적 책임을 질 수 있습니다.</p>
 </footer>
 
@@ -209,7 +233,7 @@ footer{font-size:12px;line-height:1.85;color:var(--mute);display:grid;gap:12px}
       var p=document.getElementById(t.getAttribute('aria-controls'));if(p){if(on)p.removeAttribute('hidden');else p.setAttribute('hidden','');}});
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));});});
-  var h=(location.hash||'').replace('#','');if(/^t[123]$/.test(h))show(h);
+  var h=(location.hash||'').replace('#','');if(/^t[12]$/.test(h))show(h);
 })();
 </script>
 </body>
